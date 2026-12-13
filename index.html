@@ -46,7 +46,7 @@ footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-siz
 <div class="overlay" id="overlay"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h3>سبد خرید تو</h3><button class="close" id="closeCart">بستن ✕</button></div><div id="cartItems"><p style="color:#aaa">سبد خرید خالی است.</p></div><div class="cart-total"><span>جمع کل</span><span id="total">۰ تومان</span></div><button class="checkout" id="checkout">ادامه سفارش (دموی آزمایشی)</button></aside>
 <div class="toast" id="toast"></div>
 <script>
-const products=Array.from({length:98},(_,i)=>{const gb=i+3;return {id:gb,name:gb+' گیگ اینترنت',gb,price:gb*7200}});
+const products=[3,5,10,15,20,30,40,50,100].map(gb=>({id:gb,name:gb+' گیگ اینترنت',gb,price:gb*7200}));
 let cart=[];
 const toman=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 const grid=document.getElementById('productGrid');
