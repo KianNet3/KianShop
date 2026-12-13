@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="فروشگاه محصولات و خدمات دیجیتال کیان‌شاپ">
+  <title>کیان‌شاپ | فروشگاه دیجیتال</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="صفحه اصلی کیان‌شاپ">
+      <span class="brand-mark">K</span>
+      <span>KIAN<span class="brand-light">SHOP</span></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="#home">خانه</a>
+      <a href="#products">محصولات</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+    <a class="header-action" href="#products">مشاهده فروشگاه</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <span class="eyebrow">فروشگاه محصولات دیجیتال</span>
+        <h1>دنیای دیجیتال،<br><span>یک قدم نزدیک‌تر</span></h1>
+        <p>محصولات و سرویس‌های دیجیتال موردنیازت رو ساده و سریع پیدا کن.</p>
+        <a class="primary-button" href="#products">دیدن محصولات <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="digital-card">
+          <span class="digital-card-icon">✦</span>
+          <span class="digital-card-small">KIAN SHOP</span>
+          <strong>Digital<br>World</strong>
+          <span class="digital-card-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="مزیت‌های فروشگاه">
+      <div><span class="benefit-icon">⚡</span><span><strong>خرید آسان</strong><small>فرآیند ساده و سریع</small></span></div>
+      <div><span class="benefit-icon">◈</span><span><strong>محصولات دیجیتال</strong><small>همه‌چیز در یک جا</small></span></div>
+      <div><span class="benefit-icon">♡</span><span><strong>پشتیبانی</strong><small>همراهی در زمان خرید</small></span></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ویترین فروشگاه</span>
+          <h2>محصولات منتخب</h2>
+        </div>
+        <span class="section-note">نسخه آزمایشی فروشگاه</span>
+      </div>
+
+      <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+          <div class="product-visual visual-{{ loop.index }}">
+            {% if product.label %}<span class="product-label">{{ product.label }}</span>{% endif %}
+            <span class="product-symbol">{% if loop.index == 1 %}✦{% elif loop.index == 2 %}◇{% else %}⌘{% endif %}</span>
+            <span class="product-category">{{ product.category }}</span>
+          </div>
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="product-bottom">
+              <div class="price"><strong>{{ product.price }}</strong><span>تومان</span></div>
+              <button class="details-button" type="button" disabled title="در مرحله بعد فعال می‌شود">جزئیات</button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <span class="eyebrow">درباره کیان‌شاپ</span>
+      <h2>خرید دیجیتال، ساده و شفاف</h2>
+      <p>این فروشگاه در حال ساخته؛ به‌زودی امکانات جستجو، سبد خرید و ثبت سفارش هم بهش اضافه می‌شه.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="/"><span class="brand-mark">K</span><span>KIAN<span class="brand-light">SHOP</span></span></a>
+    <p>© کیان‌شاپ — نسخه آزمایشی</p>
+  </footer>
+</body>
+</html>
